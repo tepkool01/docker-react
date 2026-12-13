@@ -8,4 +8,5 @@ RUN npx --yes --ignore-scripts yarn@1.22.22 install --frozen-lockfile --ignore-s
 COPY public ./public
 COPY src ./src
 
-CMD ["npm", "run", "start"]
+# Scope the Webpack 4 hash provider to the development server.
+CMD ["env", "NODE_OPTIONS=--openssl-legacy-provider", "npm", "run", "start"]
